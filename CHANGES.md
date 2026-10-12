@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add opt-in resource leak detection fixture.
+
 ## 0.0.4
 
 - Add Renode device support.

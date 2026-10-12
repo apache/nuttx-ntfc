@@ -89,6 +89,15 @@ class DeviceCommon(ABC):
         return time.monotonic() - self._start_time
 
     @property
+    def start_time(self) -> Optional[float]:
+        """Return the monotonic time of the last start or reboot.
+
+        Changes whenever the device (re)starts, so callers can tell that
+        a recovery reboot happened between two observations.
+        """
+        return self._start_time
+
+    @property
     def pid(self) -> Optional[int]:
         """Return the device process PID, or ``None`` when not host-based."""
         return None
