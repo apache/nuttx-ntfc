@@ -115,6 +115,19 @@ def test_device_common_init():
         assert explicit._read_all_sleep == 0.01
 
 
+def test_device_common_start_time_changes_on_start():
+
+    with patch("ntfc.envconfig.EnvConfig") as mockdevice:
+        d = DeviceMock(mockdevice.return_value)
+        assert d.start_time is None
+        d.start()
+        first = d.start_time
+        assert first is not None
+        d.start()
+        assert d.start_time is not None
+        assert d.start_time >= first
+
+
 def test_device_common_send_cmd_pattern():
 
     with patch("ntfc.envconfig.EnvConfig") as mockdevice:
