@@ -22,6 +22,7 @@
 
 from typing import TYPE_CHECKING, Callable, Dict
 
+from .command import DeviceCommand
 from .netdev import DeviceNetdev
 from .qemu import DeviceQemu
 from .renode import DeviceRenode
@@ -40,7 +41,16 @@ _DEVICE_FACTORIES: Dict[str, Callable[["CoreConfig"], "DeviceCommon"]] = {
     "serial": DeviceSerial,
     "renode": DeviceRenode,
     "netdev": DeviceNetdev,
+    "command": DeviceCommand,
 }
+
+
+def register_devices(
+    devices: Dict[str, Callable[["CoreConfig"], "DeviceCommon"]],
+) -> None:
+    """Add device factories from an ntfc.extensions "devices" plugin."""
+    _DEVICE_FACTORIES.update(devices)
+
 
 ###############################################################################
 # Function: get_device

@@ -41,5 +41,9 @@ for entry in eps:  # pragma: no cover
     plugin = entry.load()
     if entry.name == "commands":
         commands_list.extend(plugin.commands_list)
+    elif entry.name == "devices":
+        from ntfc.device.getdev import register_devices
+
+        register_devices(plugin.devices)
     else:
         raise AssertionError("Unsupported entry name")

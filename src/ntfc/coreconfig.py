@@ -155,6 +155,11 @@ class CoreConfig:
         return self._config.get("poweroff", "")
 
     @property
+    def reboot_on_start(self) -> bool:
+        """Return whether to run the reboot command on device start."""
+        return bool(self._config.get("reboot_on_start", False))
+
+    @property
     def flash_only(self) -> bool:
         """Return whether this core is build/flash-only.
 

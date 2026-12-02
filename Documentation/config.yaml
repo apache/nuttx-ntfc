@@ -63,10 +63,11 @@ product:                          # many products can be supported in tests (pro
   cores:                          # Cores configuration
     core0:                        # Main core (core 0)
       name: ''                    # Core name
-      device: ''                  # Choose a device: sim, qemu, renode, serial, netdev
+      device: ''                  # Choose a device: sim, qemu, renode, serial, netdev, command
       exec_path: ''               # Path of emulator execution for QEMU targets eg: `qemu-system-x86_64`
                                   # Renode launcher for renode targets, eg: `renode`
                                   # Path of serial port for serial targets, eg: `/dev/ttyACM0`
+                                  # Console command for command targets, its stdin/stdout is the console
                                   # Empty for simulator.
       exec_args: ''               # Args for emulator execution for QEMU tragets.
                                   # Renode args for renode targets, eg '-e "include @board.resc"'.
@@ -93,6 +94,7 @@ product:                          # many products can be supported in tests (pro
       flash: ''                   # (optional) flash command if NTFC is used for flashing
       reboot: ''                  # (optional) System command to reset DUT, eg 'st-flash reset'
       poweroff: ''                # (optional) System command to power off DUT
+      reboot_on_start: false      # (optional) Run the reboot command when the device starts
       flash_only: false           # (optional) build/flash this core but skip boot checks,
                                   # requirement validation, logs, and test execution on it
       line_buffered: false        # (optional) send each command in one transport write.

@@ -105,6 +105,12 @@ def test_core_config_flash_only_property():
     assert CoreConfig({"name": "test"}).flash_only is False
 
 
+def test_core_config_reboot_on_start():
+    conf = {"name": "test", "reboot_on_start": True}
+    assert CoreConfig(conf).reboot_on_start is True
+    assert CoreConfig({"name": "test"}).reboot_on_start is False
+
+
 def test_core_config_is_kernel_build(tmp_path):
     cfg_file = tmp_path / "kv_config"
     cfg_file.write_text("CONFIG_BUILD_KERNEL=y\n")
