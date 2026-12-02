@@ -42,6 +42,14 @@ _DEVICE_FACTORIES: Dict[str, Callable[["CoreConfig"], "DeviceCommon"]] = {
     "netdev": DeviceNetdev,
 }
 
+
+def register_devices(
+    devices: Dict[str, Callable[["CoreConfig"], "DeviceCommon"]],
+) -> None:
+    """Add device factories from an ntfc.extensions "devices" plugin."""
+    _DEVICE_FACTORIES.update(devices)
+
+
 ###############################################################################
 # Function: get_device
 ###############################################################################

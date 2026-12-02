@@ -18,9 +18,11 @@
 #
 ############################################################################
 
+from unittest.mock import MagicMock
+
 import pytest
 
-from ntfc.device.getdev import get_device
+from ntfc.device.getdev import _DEVICE_FACTORIES, get_device, register_devices
 
 
 def test_getdev_get_device(envconfig_dummy):
@@ -46,3 +48,9 @@ def test_getdev_get_device(envconfig_dummy):
     envconfig_dummy.product_get(0)["cores"]["core0"]["device"] = "serial"
 
     _ = get_device(envconfig_dummy.product[0].cfg_core(0))
+
+
+def test_getdev_register_devices():
+    factory = MagicMock()
+    register_devices({"dummy_plugin": factory})
+    assert _DEVICE_FACTORIES.pop("dummy_plugin") is factory

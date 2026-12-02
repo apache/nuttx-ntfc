@@ -252,3 +252,28 @@ Send a signal to the NTFC process (use the PID printed at startup) with
 
 The handlers are installed at pytest session start and restored when the
 session finishes.
+
+Plugins
+=======
+
+Packages can extend NTFC through the ``ntfc.extensions`` entry point group:
+
+- ``commands``: a module with a ``commands_list`` of ``click`` commands added
+  to the ``ntfc`` CLI.
+- ``devices``: a module with a ``devices`` dictionary that maps a ``device``
+  name of ``config.yaml`` to a factory taking the core's
+  :class:`ntfc.coreconfig.CoreConfig` and returning a
+  :class:`ntfc.device.common.DeviceCommon`.
+
+.. code-block:: toml
+
+   [project.entry-points."ntfc.extensions"]
+   commands = "my_plugin.commands"
+   devices = "my_plugin.devices"
+
+.. code-block:: python
+
+   # my_plugin/devices.py: "device: 'myboard'" uses DeviceMyBoard
+   from my_plugin.board import DeviceMyBoard
+
+   devices = {"myboard": DeviceMyBoard}
