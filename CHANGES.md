@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Let ``ntfc.extensions`` plugins add device types (``devices`` entry).
+
 ## 0.0.4
 
 - Add Renode device support.

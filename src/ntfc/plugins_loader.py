@@ -24,6 +24,7 @@ from importlib.metadata import entry_points
 from typing import TYPE_CHECKING
 
 import ntfc.ext_commands
+from ntfc.device.getdev import register_devices
 from ntfc.log.logger import logger
 
 if TYPE_CHECKING:
@@ -41,5 +42,7 @@ for entry in eps:  # pragma: no cover
     plugin = entry.load()
     if entry.name == "commands":
         commands_list.extend(plugin.commands_list)
+    elif entry.name == "devices":
+        register_devices(plugin.devices)
     else:
         raise AssertionError("Unsupported entry name")
