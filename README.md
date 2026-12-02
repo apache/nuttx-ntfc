@@ -51,7 +51,8 @@ versions of Python.
 
 ## Features
 
-- NuttX simulator, QEMU, Renode and devices with serial port are supported
+- NuttX simulator, QEMU, Renode, devices with serial port, netdev console
+  and console commands (`command` device) are supported
 
 - Run the command from NSH and compare with the expected output
 

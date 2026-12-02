@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a device reached through any console command (``command`` device).
 - Let ``ntfc.extensions`` plugins add device types (``devices`` entry).
 
 ## 0.0.4
