@@ -16,12 +16,12 @@ This file defines device-under-test (DUT) setup and global configuration.
      cores:                   # List of product cores
        core0:                 # Core0 entry
          name: 'core0-name'
-         device: 'sim|qemu|renode|serial|netdev'
+         device: 'sim|qemu|renode|serial|netdev|command'
          # Device-specific configuration
 
        core1:                 # Core1 entry
          name: 'core1-name'
-         device: 'sim|qemu|renode|serial|netdev'
+         device: 'sim|qemu|renode|serial|netdev|command'
          # Device-specific configuration
 
 
@@ -37,7 +37,7 @@ This file defines device-under-test (DUT) setup and global configuration.
      cores:
        core0:
          name: 'core-name'
-         device: 'sim|qemu|renode|serial|netdev'
+         device: 'sim|qemu|renode|serial|netdev|command'
          # Device-specific configuration
 
    product1:
@@ -45,7 +45,7 @@ This file defines device-under-test (DUT) setup and global configuration.
      cores:
        core0:
          name: 'core-name'
-         device: 'sim|qemu|renode|serial|netdev'
+         device: 'sim|qemu|renode|serial|netdev|command'
          # Device-specific configuration
 
 
@@ -271,6 +271,30 @@ For real hardware with UART communication:
 - PARITY: 'n' (None), 'e' (Even), 'o' (Odd), 'm' (Mark), 's' (Space)
 - DATABITS: 5, 6, 7, or 8
 - STOPBITS: 1, 1.5, or 2
+
+Command Device
+--------------
+
+This device type is implemented in :class:`ntfc.device.command.DeviceCommand`.
+The console is the stdin/stdout of a host command, for a board that is
+reached through a tool instead of a local serial port, for example a serial
+port exported by ``ser2net`` on a lab host:
+
+.. code-block:: yaml
+
+   cores:
+     core0:
+       name: 'main'
+       device: 'command'
+       exec_path: 'telnet'
+       exec_args: 'labhost 3001'
+       reboot: 'ssh labhost uhubctl -l 1-1 -p 2 -a cycle'
+       poweroff: 'ssh labhost uhubctl -l 1-1 -p 2 -a off'
+
+- ``exec_path`` is the console command, ``exec_args`` its arguments.
+- ``reboot`` and ``poweroff`` are system commands, as for a serial device.
+  ``reboot`` runs on start and the console is reopened after each reboot.
+- Stopping only ends the console command, it never powers off the board.
 
 Netdev Console
 ==============
@@ -633,10 +657,10 @@ These fields are parsed by :class:`ntfc.coreconfig.CoreConfig`.
    * - ``os``
      - Target shell type: ``nuttx`` (default) or ``linux``
    * - ``exec_path``
-     - QEMU executable name or serial port device (``/dev/ttyACM0``, ``COM1``,
-       etc.)
+     - QEMU executable name, serial port device (``/dev/ttyACM0``, ``COM1``,
+       etc.) or console command of a ``command`` device
    * - ``exec_args``
-     - QEMU arguments or serial settings
+     - QEMU arguments, serial settings or console command arguments
    * - ``exec_cwd``
      - (Optional) Working directory for the spawned sim/qemu process.
        Kernel-mode hostfs mounts resolve relative to this directory.

@@ -32,6 +32,7 @@ Device Interface
    :toctree: _autosummary
    :recursive:
 
+   ntfc.device.command
    ntfc.device.common
    ntfc.device.host
    ntfc.device.netconsole
