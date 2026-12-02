@@ -16,12 +16,12 @@ This file defines device-under-test (DUT) setup and global configuration.
      cores:                   # List of product cores
        core0:                 # Core0 entry
          name: 'core0-name'
-         device: 'sim|qemu|renode|serial|netdev'
+         device: 'sim|qemu|renode|serial|netdev|command'
          # Device-specific configuration
 
        core1:                 # Core1 entry
          name: 'core1-name'
-         device: 'sim|qemu|renode|serial|netdev'
+         device: 'sim|qemu|renode|serial|netdev|command'
          # Device-specific configuration
 
 
@@ -37,7 +37,7 @@ This file defines device-under-test (DUT) setup and global configuration.
      cores:
        core0:
          name: 'core-name'
-         device: 'sim|qemu|renode|serial|netdev'
+         device: 'sim|qemu|renode|serial|netdev|command'
          # Device-specific configuration
 
    product1:
@@ -45,7 +45,7 @@ This file defines device-under-test (DUT) setup and global configuration.
      cores:
        core0:
          name: 'core-name'
-         device: 'sim|qemu|renode|serial|netdev'
+         device: 'sim|qemu|renode|serial|netdev|command'
          # Device-specific configuration
 
 
